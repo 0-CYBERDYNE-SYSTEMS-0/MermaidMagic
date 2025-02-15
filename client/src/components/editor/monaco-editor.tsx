@@ -1,16 +1,23 @@
 import { useEffect, useRef } from "react";
 import * as monaco from "monaco-editor";
-import mermaid from "mermaid";
+import { loader } from "@monaco-editor/react";
 
 interface MonacoEditorProps {
   value: string;
   onChange: (value: string) => void;
 }
 
+// Configure Monaco Editor workers
+self.MonacoEnvironment = {
+  getWorkerUrl: function (_moduleId: string, label: string) {
+    const workerPath = "/monaco-editor/esm/vs/editor/editor.worker.js";
+    return workerPath;
+  },
+};
+
 export function MonacoEditor({ value, onChange }: MonacoEditorProps) {
   const editorRef = useRef<HTMLDivElement>(null);
   const editor = useRef<monaco.editor.IStandaloneCodeEditor>();
-  const decorations = useRef<string[]>([]);
 
   useEffect(() => {
     if (editorRef.current && !editor.current) {
@@ -36,9 +43,9 @@ export function MonacoEditor({ value, onChange }: MonacoEditorProps) {
       editor.current = monaco.editor.create(editorRef.current, {
         value: value,
         language: 'mermaid',
-        theme: "vs-dark",
+        theme: document.documentElement.classList.contains('dark') ? "vs-dark" : "vs-light",
         fontSize: 14,
-        fontFamily: "JetBrains Mono",
+        fontFamily: "JetBrains Mono, monospace",
         minimap: { enabled: false },
         lineNumbers: "on",
         scrollBeyondLastLine: false,
@@ -48,10 +55,6 @@ export function MonacoEditor({ value, onChange }: MonacoEditorProps) {
         glyphMargin: true,
         wordWrap: "on",
         wrappingStrategy: "advanced",
-        snippetSuggestions: "top",
-        suggest: {
-          showKeywords: true,
-        },
       });
 
       editor.current.onDidChangeModelContent(() => {
@@ -59,9 +62,17 @@ export function MonacoEditor({ value, onChange }: MonacoEditorProps) {
         onChange(newValue);
       });
 
-      // Add some basic snippets
+      // Add Mermaid snippets with proper ranges
       monaco.languages.registerCompletionItemProvider('mermaid', {
-        provideCompletionItems: () => {
+        provideCompletionItems: (model, position) => {
+          const word = model.getWordUntilPosition(position);
+          const range = {
+            startLineNumber: position.lineNumber,
+            endLineNumber: position.lineNumber,
+            startColumn: word.startColumn,
+            endColumn: word.endColumn
+          };
+
           return {
             suggestions: [
               {
@@ -69,12 +80,14 @@ export function MonacoEditor({ value, onChange }: MonacoEditorProps) {
                 kind: monaco.languages.CompletionItemKind.Snippet,
                 insertText: 'graph TD\n  A[Start] --> B[End]',
                 documentation: 'Create a top-down graph',
+                range
               },
               {
                 label: 'graph LR',
                 kind: monaco.languages.CompletionItemKind.Snippet,
                 insertText: 'graph LR\n  A[Start] --> B[End]',
                 documentation: 'Create a left-right graph',
+                range
               },
             ],
           };
