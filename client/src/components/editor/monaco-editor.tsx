@@ -8,29 +8,29 @@ interface MonacoEditorProps {
   onChange: (value: string) => void;
 }
 
-// Configure Monaco Editor loader
+// Import workers
+import editorWorker from 'monaco-editor/esm/vs/editor/editor.worker?worker';
+import jsonWorker from 'monaco-editor/esm/vs/language/json/json.worker?worker';
+import tsWorker from 'monaco-editor/esm/vs/language/typescript/ts.worker?worker';
+
+// Configure Monaco Editor
 loader.config({
   paths: {
-    vs: 'https://cdn.jsdelivr.net/npm/monaco-editor@0.45.0/min/vs'
-  },
-  'vs/nls': {
-    availableLanguages: {}
+    vs: ''
   }
 });
 
-// Configure workers
 self.MonacoEnvironment = {
-  getWorkerUrl: function (_moduleId: string, label: string) {
-    const workerPath = 'https://cdn.jsdelivr.net/npm/monaco-editor@0.45.0/min/vs/base/worker/workerMain.js';
-    if (label === 'typescript' || label === 'javascript') {
-      return `data:text/javascript;charset=utf-8,${encodeURIComponent(`
-        self.MonacoEnvironment = {
-          baseUrl: 'https://cdn.jsdelivr.net/npm/monaco-editor@0.45.0/min/'
-        };
-        importScripts('${workerPath}');`
-      )}`;
+  getWorker(_, label) {
+    switch (label) {
+      case 'typescript':
+      case 'javascript':
+        return new tsWorker();
+      case 'json':
+        return new jsonWorker();
+      default:
+        return new editorWorker();
     }
-    return workerPath;
   }
 };
 

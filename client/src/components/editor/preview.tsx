@@ -13,19 +13,25 @@ export function Preview({ content }: PreviewProps) {
 
     const renderDiagram = async () => {
       try {
-        // Clear the container
         containerRef.current!.innerHTML = "";
+        const cleanCode = (content || '').trim();
+        
+        if (!cleanCode) {
+          containerRef.current.innerHTML = '<div class="text-muted-foreground p-4">Enter a Mermaid diagram</div>';
+          return;
+        }
 
-        // Initialize mermaid with dark theme support
-        mermaid.initialize({
+        await mermaid.initialize({
           startOnLoad: false,
           theme: document.documentElement.classList.contains('dark') ? 'dark' : 'default',
           securityLevel: 'loose',
+          fontFamily: 'sans-serif'
         });
 
-        // Generate and insert diagram
-        const { svg } = await mermaid.render('diagram', content.trim());
-        containerRef.current!.innerHTML = svg;
+        const { svg } = await mermaid.render(`mermaid-${Date.now()}`, cleanCode);
+        if (containerRef.current) {
+          containerRef.current.innerHTML = svg;
+        }
       } catch (error) {
         console.error("Mermaid render error:", error);
         containerRef.current!.innerHTML = `<div class="text-destructive p-4">Failed to render diagram: ${error instanceof Error ? error.message : 'Unknown error'}</div>`;
