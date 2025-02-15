@@ -17,32 +17,31 @@ export function Preview({ content }: PreviewProps) {
 
   useEffect(() => {
     mermaid.initialize({
-      startOnLoad: true,
+      startOnLoad: false,
       theme: "default",
-      securityLevel: "strict",
+      securityLevel: "loose",
       fontFamily: "JetBrains Mono",
-      themeVariables: {
-        fontSize: "14px",
-        lineHeight: "1.5",
-      },
     });
   }, []);
 
   useEffect(() => {
-    const timeoutId = setTimeout(async () => {
+    const renderDiagram = async () => {
       try {
         setLoading(true);
         setError("");
-        const { svg } = await mermaid.render("preview", content);
+        const { svg } = await mermaid.render("preview-diagram", content);
         setSvg(svg);
       } catch (err) {
+        console.error("Mermaid render error:", err);
         setError(err instanceof Error ? err.message : "Failed to render diagram");
-        setSvg(""); // Clear previous SVG on error
+        setSvg("");
       } finally {
         setLoading(false);
       }
-    }, 300); // Debounce render attempts
+    };
 
+    // Debounce the rendering
+    const timeoutId = setTimeout(renderDiagram, 300);
     return () => clearTimeout(timeoutId);
   }, [content]);
 
@@ -65,7 +64,7 @@ export function Preview({ content }: PreviewProps) {
           <AlertCircle className="h-5 w-5 text-red-500 mt-0.5" />
           <div className="space-y-2">
             <h3 className="font-semibold text-red-700 dark:text-red-400">
-              Syntax Error
+              Diagram Error
             </h3>
             <pre className="text-sm text-red-600 dark:text-red-300 whitespace-pre-wrap font-mono">
               {error}
@@ -78,7 +77,7 @@ export function Preview({ content }: PreviewProps) {
 
   return (
     <div
-      id="preview"
+      id="preview-diagram"
       ref={containerRef}
       className={cn(
         "w-full h-full flex items-center justify-center p-4 overflow-auto",

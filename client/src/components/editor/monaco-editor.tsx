@@ -44,9 +44,6 @@ export function MonacoEditor({ value, onChange }: MonacoEditorProps) {
         renderWhitespace: "all",
         tabSize: 2,
         glyphMargin: true,
-        lightbulb: {
-          enabled: true
-        }
       });
 
       editor.current.onDidChangeModelContent(() => {
