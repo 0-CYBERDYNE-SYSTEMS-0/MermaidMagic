@@ -3,10 +3,10 @@ import mermaid from 'mermaid';
 import { Card } from '@/components/ui/card';
 
 interface PreviewProps {
-  code?: string;  // Make code optional
+  code?: string;
 }
 
-export function Preview({ code = '' }: PreviewProps) {  // Provide default empty string
+export function Preview({ code = '' }: PreviewProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [error, setError] = useState<string | null>(null);
 
@@ -19,24 +19,29 @@ export function Preview({ code = '' }: PreviewProps) {  // Provide default empty
         containerRef.current.innerHTML = '';
         setError(null);
 
-        // Clean up the code by removing extra whitespace
         const cleanCode = (code || '').trim();
-
         if (!cleanCode) {
           containerRef.current.innerHTML = '<div class="text-muted-foreground p-4">Enter a Mermaid diagram to see the preview</div>';
           return;
         }
 
-        // Initialize mermaid with default config
+        // Initialize mermaid with specific config
         mermaid.initialize({
-          startOnLoad: false,
-          theme: 'default',
-          securityLevel: 'strict',
+          startOnLoad: true,
+          theme: 'dark',
+          securityLevel: 'loose',
+          fontFamily: 'sans-serif'
         });
 
-        // Generate and insert the SVG
-        const { svg } = await mermaid.render('preview-diagram', cleanCode);
-        containerRef.current.innerHTML = svg;
+        // Create a wrapper div with unique id
+        const wrapper = document.createElement('div');
+        wrapper.id = `mermaid-${Date.now()}`;
+        wrapper.className = 'mermaid';
+        wrapper.textContent = cleanCode;
+        containerRef.current.appendChild(wrapper);
+
+        // Render the diagram
+        await mermaid.run();
       } catch (err) {
         setError(err instanceof Error ? err.message : 'Failed to render diagram');
         if (containerRef.current) {
