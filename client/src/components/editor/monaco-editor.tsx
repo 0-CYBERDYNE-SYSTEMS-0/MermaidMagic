@@ -11,28 +11,18 @@ interface MonacoEditorProps {
 // Configure Monaco Editor
 loader.config({
   paths: {
-    vs: '/node_modules/monaco-editor/esm/vs'
+    vs: '/node_modules/monaco-editor/min/vs'
   }
 });
 
 // Configure workers
 self.MonacoEnvironment = {
   getWorker(_moduleId: string, label: string) {
-    const getWorkerModule = (label: string) => {
-      switch (label) {
-        case 'typescript':
-        case 'javascript':
-          return import('monaco-editor/esm/vs/language/typescript/ts.worker?worker');
-        case 'html':
-        case 'handlebars':
-        case 'razor':
-          return import('monaco-editor/esm/vs/language/html/html.worker?worker');
-        default:
-          return import('monaco-editor/esm/vs/editor/editor.worker?worker');
-      }
+    const getWorkerUrl = () => {
+      const workerPath = '/node_modules/monaco-editor/min/vs/base/worker/workerMain.js';
+      return workerPath;
     };
-    
-    return new Worker(getWorkerModule(label), { type: 'module' });
+    return new Worker(getWorkerUrl(), { name: label });
   }
 };
 
