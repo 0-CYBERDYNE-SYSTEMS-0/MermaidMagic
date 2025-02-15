@@ -1,25 +1,39 @@
+
 import { useEffect, useRef } from "react";
 import * as monaco from "monaco-editor";
 import { useTheme } from "@/hooks/use-theme";
-import editorWorker from 'monaco-editor/esm/vs/editor/editor.worker?worker';
-import jsonWorker from 'monaco-editor/esm/vs/language/json/json.worker?worker';
+import editorWorker from "monaco-editor/esm/vs/editor/editor.worker?worker";
 
 interface MonacoEditorProps {
   value: string;
   onChange: (value: string) => void;
 }
 
-// Initialize workers
+// Configure Monaco workers
 self.MonacoEnvironment = {
-  getWorker(moduleId, label) {
-    switch (label) {
-      case 'json':
-        return new jsonWorker();
-      default:
-        return new editorWorker();
-    }
+  getWorker: function() {
+    return new editorWorker();
   }
 };
+
+// Configure Mermaid language
+monaco.languages.register({ id: 'mermaid' });
+monaco.languages.setMonarchTokensProvider('mermaid', {
+  tokenizer: {
+    root: [
+      [/^(graph|flowchart|sequenceDiagram|classDiagram|stateDiagram|gantt|pie|erDiagram)\b/, "keyword"],
+      [/[{}()\[\]]/, "delimiter"],
+      [/-->|->|---|--/, "arrow"],
+      [/"[^"]*"|'[^']*'/, "string"],
+      [/\[[^\]]*\]/, "node"],
+      [/\{[^}]*\}/, "node"],
+      [/\([^)]*\)/, "node"],
+      [/#[0-9a-fA-F]{6}/, "color"],
+      [/\|[^|]*\|/, "label"],
+      [/[A-Za-z][A-Za-z0-9_]*/, "identifier"],
+    ]
+  }
+});
 
 export function MonacoEditor({ value, onChange }: MonacoEditorProps) {
   const editorRef = useRef<HTMLDivElement>(null);
@@ -27,9 +41,14 @@ export function MonacoEditor({ value, onChange }: MonacoEditorProps) {
   const { theme } = useTheme();
 
   useEffect(() => {
-    if (editorRef.current && !editorInstance.current) {
-      monaco.languages.register({ id: 'mermaid' });
+    if (!editorRef.current) return;
 
+    // Dispose previous instance
+    if (editorInstance.current) {
+      editorInstance.current.dispose();
+    }
+
+    try {
       editorInstance.current = monaco.editor.create(editorRef.current, {
         value,
         language: 'mermaid',
@@ -37,14 +56,17 @@ export function MonacoEditor({ value, onChange }: MonacoEditorProps) {
         automaticLayout: true,
         minimap: { enabled: false },
         fontSize: 14,
-        scrollBeyondLastLine: false,
-        wordWrap: 'on',
         lineNumbers: 'on',
         renderWhitespace: 'none',
+        scrollBeyondLastLine: false,
+        wordWrap: 'on',
         contextmenu: true,
         scrollbar: {
           vertical: 'visible',
           horizontal: 'visible'
+        },
+        suggest: {
+          showWords: false
         }
       });
 
@@ -55,44 +77,34 @@ export function MonacoEditor({ value, onChange }: MonacoEditorProps) {
         }
       });
 
-      // Register Mermaid completion provider
+      // Register completion provider
       monaco.languages.registerCompletionItemProvider('mermaid', {
         provideCompletionItems: (model, position) => {
-          const word = model.getWordUntilPosition(position);
-          const range = {
-            startLineNumber: position.lineNumber,
-            endLineNumber: position.lineNumber,
-            startColumn: word.startColumn,
-            endColumn: word.endColumn
-          };
-
           const suggestions = [
             {
               label: 'graph TD',
               kind: monaco.languages.CompletionItemKind.Snippet,
               insertText: 'graph TD\n  A[Start] --> B[End]',
-              documentation: 'Create a top-down graph',
-              range
+              documentation: 'Create a top-down graph'
             },
             {
               label: 'graph LR',
               kind: monaco.languages.CompletionItemKind.Snippet,
               insertText: 'graph LR\n  A[Start] --> B[End]',
-              documentation: 'Create a left-right graph',
-              range
+              documentation: 'Create a left-right graph'
             },
             {
               label: 'sequenceDiagram',
               kind: monaco.languages.CompletionItemKind.Snippet,
-              insertText: 'sequenceDiagram\n  Alice->>John: Hello John, how are you?\n  John-->>Alice: Great!',
-              documentation: 'Create a sequence diagram',
-              range
+              insertText: 'sequenceDiagram\n  Alice->>John: Hello\n  John-->>Alice: Hi',
+              documentation: 'Create a sequence diagram'
             }
           ];
-
           return { suggestions };
         }
       });
+    } catch (error) {
+      console.error('Monaco editor initialization error:', error);
     }
 
     return () => {
@@ -101,13 +113,7 @@ export function MonacoEditor({ value, onChange }: MonacoEditorProps) {
         editorInstance.current = null;
       }
     };
-  }, [value, onChange]);
-
-  useEffect(() => {
-    if (editorInstance.current) {
-      monaco.editor.setTheme(theme === 'dark' ? 'vs-dark' : 'vs-light');
-    }
-  }, [theme]);
+  }, [value, onChange, theme]);
 
   return (
     <div className="relative h-full">
