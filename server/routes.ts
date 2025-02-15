@@ -1,13 +1,13 @@
-(?:mermaid)?\s*)/m, '')  // Remove opening ```mermaid or just ```
-    .replace(/```\s*$/m, '')                 // Remove closing ```
-    .replace(/^```\s*$/gm, '')               // Remove any stray ``` markers
+(?:mermaid)?\s*/m, '')  // Remove opening ```mermaid or just ```
+    .replace(/```\s*$/m, '')              // Remove closing ```
+    .replace(/^```\s*$/gm, '')            // Remove any stray ``` markers
     .trim();
+
+  return cleaned;
 }
 
-// Type-safe request handlers
 export async function registerRoutes(app: Express) {
-  // Get all diagrams
-  app.get("/api/diagrams", async (_req: Request, res: Response) => {
+  app.get("/api/diagrams", async (_req, res) => {
     try {
       const diagrams = await storage.getDiagrams();
       res.json(diagrams);
@@ -17,8 +17,7 @@ export async function registerRoutes(app: Express) {
     }
   });
 
-  // Get single diagram
-  app.get("/api/diagrams/:id", async (req: Request, res: Response) => {
+  app.get("/api/diagrams/:id", async (req, res) => {
     try {
       const diagram = await storage.getDiagram(Number(req.params.id));
       if (!diagram) {
@@ -32,34 +31,26 @@ export async function registerRoutes(app: Express) {
     }
   });
 
-  // Create new diagram
-  app.post("/api/diagrams", async (req: Request, res: Response) => {
+  app.post("/api/diagrams", async (req, res) => {
     try {
       const parsed = insertDiagramSchema.safeParse(req.body);
       if (!parsed.success) {
-        res.status(400).json({
-          message: "Invalid diagram data",
-          errors: parsed.error.errors
-        });
+        res.status(400).json({ message: "Invalid diagram data", errors: parsed.error.errors });
         return;
       }
       const diagram = await storage.createDiagram(parsed.data);
-      res.status(201).json(diagram);
+      res.json(diagram);
     } catch (error) {
       console.error("Error creating diagram:", error);
       res.status(500).json({ message: "Failed to create diagram" });
     }
   });
 
-  // Update existing diagram
-  app.put("/api/diagrams/:id", async (req: Request, res: Response) => {
+  app.put("/api/diagrams/:id", async (req, res) => {
     try {
       const parsed = insertDiagramSchema.safeParse(req.body);
       if (!parsed.success) {
-        res.status(400).json({
-          message: "Invalid diagram data",
-          errors: parsed.error.errors
-        });
+        res.status(400).json({ message: "Invalid diagram data", errors: parsed.error.errors });
         return;
       }
       const diagram = await storage.updateDiagram(Number(req.params.id), parsed.data);
@@ -74,8 +65,7 @@ export async function registerRoutes(app: Express) {
     }
   });
 
-  // Delete diagram
-  app.delete("/api/diagrams/:id", async (req: Request, res: Response) => {
+  app.delete("/api/diagrams/:id", async (req, res) => {
     try {
       const success = await storage.deleteDiagram(Number(req.params.id));
       if (!success) {
@@ -89,23 +79,15 @@ export async function registerRoutes(app: Express) {
     }
   });
 
-  // AI assistance endpoint
-  const aiPromptSchema = z.object({
-    prompt: z.string().min(1, "Prompt is required")
-  });
+  app.post("/api/ai/assist", async (req, res) => {
+    const { prompt } = req.body;
+    if (!prompt) {
+      res.status(400).json({ message: "Prompt is required" });
+      return;
+    }
 
-  app.post("/api/ai/assist", async (req: Request, res: Response) => {
     try {
-      const parsed = aiPromptSchema.safeParse(req.body);
-      if (!parsed.success) {
-        res.status(400).json({
-          message: "Invalid prompt data",
-          errors: parsed.error.errors
-        });
-        return;
-      }
-
-      const completion = await openai.chat.completions.create({
+      const response = await openai.chat.completions.create({
         model: "gpt-4",
         messages: [
           {
