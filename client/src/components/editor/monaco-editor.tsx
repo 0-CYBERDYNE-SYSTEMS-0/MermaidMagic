@@ -8,22 +8,26 @@ interface MonacoEditorProps {
   onChange: (value: string) => void;
 }
 
-// Configure Monaco Editor with local workers
+// Configure Monaco Editor
 loader.config({
   paths: {
-    vs: '/node_modules/monaco-editor/esm/vs'
+    vs: 'https://cdn.jsdelivr.net/npm/monaco-editor@0.45.0/min/vs',
+  },
+  'vs/nls': {
+    availableLanguages: {}
   }
 });
 
+// Configure workers to use data URLs to avoid CORS issues
 self.MonacoEnvironment = {
   getWorkerUrl: function (_moduleId: string, label: string) {
-    const workerPath = `/node_modules/monaco-editor/esm/vs/base/worker/workerMain.js`;
-    if (label === 'typescript' || label === 'javascript') {
-      return `/node_modules/monaco-editor/esm/vs/language/typescript/ts.worker.js`;
-    } else if (label === 'html' || label === 'handlebars' || label === 'razor') {
-      return `/node_modules/monaco-editor/esm/vs/language/html/html.worker.js`;
-    }
-    return workerPath;
+    const workerCdn = 'https://cdn.jsdelivr.net/npm/monaco-editor@0.45.0/min/vs/base/worker/workerMain.js';
+    return `data:text/javascript;charset=utf-8,${encodeURIComponent(`
+      self.MonacoEnvironment = {
+        baseUrl: 'https://cdn.jsdelivr.net/npm/monaco-editor@0.45.0/min/'
+      };
+      importScripts('${workerCdn}');
+    `)}`;
   }
 };
 
