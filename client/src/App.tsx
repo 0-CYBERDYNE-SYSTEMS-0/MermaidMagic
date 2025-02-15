@@ -6,6 +6,7 @@ import NotFound from "@/pages/not-found";
 import Home from "@/pages/home";
 import { useTheme } from "@/hooks/use-theme";
 import { useEffect } from "react";
+import { ErrorBoundary } from "@/components/error-boundary";
 
 function Router() {
   return (
@@ -25,10 +26,12 @@ function App() {
   }, [theme]);
 
   return (
-    <QueryClientProvider client={queryClient}>
-      <Router />
-      <Toaster />
-    </QueryClientProvider>
+    <ErrorBoundary>
+      <QueryClientProvider client={queryClient}>
+        <Router />
+        <Toaster />
+      </QueryClientProvider>
+    </ErrorBoundary>
   );
 }
 

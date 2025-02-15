@@ -15,10 +15,10 @@ export function Toolbar({ content }: ToolbarProps) {
 
   const handleExport = async () => {
     const element = document.querySelector("#preview");
-    if (!element) {
+    if (!element || !(element instanceof HTMLElement)) {
       toast({
         title: "Export failed",
-        description: "Preview element not found",
+        description: "Preview element not found or is of invalid type",
         variant: "destructive",
       });
       return;
@@ -31,9 +31,10 @@ export function Toolbar({ content }: ToolbarProps) {
       link.href = dataUrl;
       link.click();
     } catch (err) {
+      console.error("Export error:", err);
       toast({
         title: "Export failed",
-        description: "Failed to export diagram",
+        description: "Failed to export diagram. Please try again.",
         variant: "destructive",
       });
     }
