@@ -8,16 +8,22 @@ interface MonacoEditorProps {
   onChange: (value: string) => void;
 }
 
-// Configure Monaco Editor to use local workers
+// Configure Monaco Editor with local workers
 loader.config({
   paths: {
-    vs: '/node_modules/monaco-editor/min/vs'
+    vs: '/node_modules/monaco-editor/esm/vs'
   }
 });
 
 self.MonacoEnvironment = {
   getWorkerUrl: function (_moduleId: string, label: string) {
-    return `/node_modules/monaco-editor/min/vs/base/worker/workerMain.js`;
+    const workerPath = `/node_modules/monaco-editor/esm/vs/base/worker/workerMain.js`;
+    if (label === 'typescript' || label === 'javascript') {
+      return `/node_modules/monaco-editor/esm/vs/language/typescript/ts.worker.js`;
+    } else if (label === 'html' || label === 'handlebars' || label === 'razor') {
+      return `/node_modules/monaco-editor/esm/vs/language/html/html.worker.js`;
+    }
+    return workerPath;
   }
 };
 
