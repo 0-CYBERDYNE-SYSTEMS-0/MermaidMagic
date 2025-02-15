@@ -3,10 +3,10 @@ import mermaid from 'mermaid';
 import { Card } from '@/components/ui/card';
 
 interface PreviewProps {
-  code: string;
+  code?: string;  // Make code optional
 }
 
-export function Preview({ code }: PreviewProps) {
+export function Preview({ code = '' }: PreviewProps) {  // Provide default empty string
   const containerRef = useRef<HTMLDivElement>(null);
   const [error, setError] = useState<string | null>(null);
 
@@ -20,7 +20,7 @@ export function Preview({ code }: PreviewProps) {
         setError(null);
 
         // Clean up the code by removing extra whitespace
-        const cleanCode = code.trim();
+        const cleanCode = (code || '').trim();
 
         if (!cleanCode) {
           containerRef.current.innerHTML = '<div class="text-muted-foreground p-4">Enter a Mermaid diagram to see the preview</div>';
