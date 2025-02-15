@@ -11,5 +11,19 @@ if (!process.env.DATABASE_URL) {
   );
 }
 
-export const pool = new Pool({ connectionString: process.env.DATABASE_URL });
+// Create connection pool with error handling
+const pool = new Pool({ 
+  connectionString: process.env.DATABASE_URL,
+  connectionTimeoutMillis: 5000,
+  max: 20,
+});
+
+// Test the connection
+pool.connect().then(() => {
+  console.log("Successfully connected to database");
+}).catch((error) => {
+  console.error("Failed to connect to database:", error);
+  process.exit(1);
+});
+
 export const db = drizzle({ client: pool, schema });
