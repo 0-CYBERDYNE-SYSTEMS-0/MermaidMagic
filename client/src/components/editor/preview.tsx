@@ -14,9 +14,7 @@ export function Preview({ content }: PreviewProps) {
     const renderDiagram = async () => {
       try {
         containerRef.current!.innerHTML = "";
-        let cleanCode = (content || '').trim();
-        // Remove mermaid wrapper if present
-        cleanCode = cleanCode.replace(/^```mermaid\n/, '').replace(/\n```$/, '');
+        const cleanCode = (content || '').trim();
         
         if (!cleanCode) {
           containerRef.current.innerHTML = '<div class="text-muted-foreground p-4">Enter a Mermaid diagram</div>';
