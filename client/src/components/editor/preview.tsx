@@ -1,2 +1,2 @@
-\s*\n?/m, "") // Remove opening ```mermaid
-    .replace(/\n?```\s*$/m, ""); // Remove closing
+\s*\n/m, '')
+          .replace(/\n?
