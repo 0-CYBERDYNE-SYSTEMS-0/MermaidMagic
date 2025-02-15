@@ -11,23 +11,28 @@ interface MonacoEditorProps {
 // Configure Monaco Editor
 loader.config({
   paths: {
-    vs: 'https://cdn.jsdelivr.net/npm/monaco-editor@0.45.0/min/vs',
-  },
-  'vs/nls': {
-    availableLanguages: {}
+    vs: '/node_modules/monaco-editor/esm/vs'
   }
 });
 
-// Configure workers to use data URLs to avoid CORS issues
+// Configure workers
 self.MonacoEnvironment = {
-  getWorkerUrl: function (_moduleId: string, label: string) {
-    const workerCdn = 'https://cdn.jsdelivr.net/npm/monaco-editor@0.45.0/min/vs/base/worker/workerMain.js';
-    return `data:text/javascript;charset=utf-8,${encodeURIComponent(`
-      self.MonacoEnvironment = {
-        baseUrl: 'https://cdn.jsdelivr.net/npm/monaco-editor@0.45.0/min/'
-      };
-      importScripts('${workerCdn}');
-    `)}`;
+  getWorker(_moduleId: string, label: string) {
+    const getWorkerModule = (label: string) => {
+      switch (label) {
+        case 'typescript':
+        case 'javascript':
+          return import('monaco-editor/esm/vs/language/typescript/ts.worker?worker');
+        case 'html':
+        case 'handlebars':
+        case 'razor':
+          return import('monaco-editor/esm/vs/language/html/html.worker?worker');
+        default:
+          return import('monaco-editor/esm/vs/editor/editor.worker?worker');
+      }
+    };
+    
+    return new Worker(getWorkerModule(label), { type: 'module' });
   }
 };
 
