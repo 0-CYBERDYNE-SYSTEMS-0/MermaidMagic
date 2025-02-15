@@ -3,10 +3,10 @@ import mermaid from 'mermaid';
 import { Card } from '@/components/ui/card';
 
 interface PreviewProps {
-  code?: string;  // Make code optional
+  content: string;  // Changed from code to content
 }
 
-export function Preview({ code = '' }: PreviewProps) {  // Provide default empty string
+export function Preview({ content }: PreviewProps) {  // Changed from code to content
   const containerRef = useRef<HTMLDivElement>(null);
   const [error, setError] = useState<string | null>(null);
 
@@ -19,10 +19,10 @@ export function Preview({ code = '' }: PreviewProps) {  // Provide default empty
         containerRef.current.innerHTML = '';
         setError(null);
 
-        // Clean up the code by removing extra whitespace
-        const cleanCode = (code || '').trim();
+        // Clean up the content by removing extra whitespace
+        const cleanContent = content.trim();
 
-        if (!cleanCode) {
+        if (!cleanContent) {
           containerRef.current.innerHTML = '<div class="text-muted-foreground p-4">Enter a Mermaid diagram to see the preview</div>';
           return;
         }
@@ -35,7 +35,7 @@ export function Preview({ code = '' }: PreviewProps) {  // Provide default empty
         });
 
         // Generate and insert the SVG
-        const { svg } = await mermaid.render('preview-diagram', cleanCode);
+        const { svg } = await mermaid.render('preview-diagram', cleanContent);
         containerRef.current.innerHTML = svg;
       } catch (err) {
         setError(err instanceof Error ? err.message : 'Failed to render diagram');
@@ -46,7 +46,7 @@ export function Preview({ code = '' }: PreviewProps) {  // Provide default empty
     };
 
     renderDiagram();
-  }, [code]);
+  }, [content]);  // Changed from code to content
 
   return (
     <Card className="w-full h-full overflow-auto bg-background p-4">
@@ -55,7 +55,7 @@ export function Preview({ code = '' }: PreviewProps) {  // Provide default empty
           Error: {error}
         </div>
       ) : (
-        <div ref={containerRef} className="w-full h-full flex items-center justify-center" />
+        <div ref={containerRef} id="preview" className="w-full h-full flex items-center justify-center" />
       )}
     </Card>
   );
