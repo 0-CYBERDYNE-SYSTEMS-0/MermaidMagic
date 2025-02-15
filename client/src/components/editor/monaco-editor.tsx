@@ -8,38 +8,19 @@ interface MonacoEditorProps {
   onChange: (value: string) => void;
 }
 
-// Configure Monaco Editor with public workers
+// Import workers
+import EditorWorker from 'monaco-editor/esm/vs/editor/editor.worker?worker';
+
+// Configure Monaco Editor
 loader.config({
   paths: {
-    vs: 'https://cdn.jsdelivr.net/npm/monaco-editor@0.45.0/min/vs'
-  },
-  'vs/nls': {
-    availableLanguages: {}
+    vs: ''
   }
 });
 
 self.MonacoEnvironment = {
-  getWorker(_moduleId: string, label: string) {
-    const getWorkerPath = (label: string) => {
-      switch (label) {
-        case 'json':
-          return 'https://cdn.jsdelivr.net/npm/monaco-editor@0.45.0/min/vs/language/json/json.worker.js';
-        case 'css':
-        case 'scss':
-        case 'less':
-          return 'https://cdn.jsdelivr.net/npm/monaco-editor@0.45.0/min/vs/language/css/css.worker.js';
-        case 'html':
-        case 'handlebars':
-        case 'razor':
-          return 'https://cdn.jsdelivr.net/npm/monaco-editor@0.45.0/min/vs/language/html/html.worker.js';
-        case 'typescript':
-        case 'javascript':
-          return 'https://cdn.jsdelivr.net/npm/monaco-editor@0.45.0/min/vs/language/typescript/ts.worker.js';
-        default:
-          return 'https://cdn.jsdelivr.net/npm/monaco-editor@0.45.0/min/vs/editor/editor.worker.js';
-      }
-    };
-    return new Worker(getWorkerPath(label), { type: 'module' });
+  getWorker(_moduleId: string, _label: string) {
+    return new EditorWorker();
   }
 };
 
