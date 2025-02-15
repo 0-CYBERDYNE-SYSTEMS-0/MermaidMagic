@@ -6,12 +6,14 @@ import { AIAssistant } from "@/components/editor/ai-assistant";
 import { useState } from "react";
 
 export default function Home() {
-  const [content, setContent] = useState(`graph TD
+  const [content, setContent] = useState(
+    `graph TD
     A[Start] --> B{Is it?}
     B -->|Yes| C[OK]
     C --> D[Rethink]
     D --> B
-    B ---->|No| E[End]`);
+    B ---->|No| E[End]`
+  );
 
   return (
     <div className="h-screen flex flex-col bg-background">

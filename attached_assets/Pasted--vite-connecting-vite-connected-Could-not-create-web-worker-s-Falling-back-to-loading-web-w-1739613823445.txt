@@ -1,0 +1,40 @@
+[vite] connecting...
+[vite] connected.
+Could not create web worker(s). Falling back to loading web worker code in main thread, which might cause UI freezes. Please see https://github.com/microsoft/monaco-editor#faq
+You must define a function MonacoEnvironment.getWorkerUrl or MonacoEnvironment.getWorker
+Mermaid render error: 
+UnknownDiagramError {name: "UnknownDiagramError"}
+name: "UnknownDiagramError"
+message: "No diagram type detected matching given configuration for text: ```mermaid↵flowchart TD↵ A[Start] --> B{Do you want to travel back in time?}↵ B --> |Yes| C[Prepare Time Machine]↵ B --> |No| F[Continue with current timeline]↵ C --> D{Destination Time Ready?}↵ D --> |Yes| E[Activate Time Travel]↵ D --> |No| G[Set Destination Time]↵ E --> H[Arrive at Destination Time]↵ H --> I{Change Past?}↵ I --> |Yes| J[Modify Events]↵ I --> |No| F[Observe Events]↵ J --> K[Return to Present]↵ F --> L[End]↵ K --> L↵```"
+stack: "UnknownDiagramError: No diagram type detected matching given configuration for text: ```mermaid↵flowchart TD↵ A[Start] --> B{Do you want to travel back in time?}↵ B --> |Yes| C[Prepare Time Machine]↵ B --> |No| F[Continue with current timeline]↵ C --> D{Destination Time Ready?}↵ D --> |Yes| E[Activate Time Travel]↵ D --> |No| G[Set Destination Time]↵ E --> H[Arrive at Destination Time]↵ H --> I{Change Past?}↵ I --> |Yes| J[Modify Events]↵ I --> |No| F[Observe Events]↵ J --> K[Return to Present]↵ F --> L[End]↵ K --> L↵```↵ at detectType (https://1e22a85e-c023-4564-93bd-d9c3c5c968bb-00-3uunlarzy7e3o.picard.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/chunk-7EI63WOR.js?v=b365d6cf:2079:9)↵ at Diagram.fromText (https://1e22a85e-c023-4564-93bd-d9c3c5c968bb-00-3uunlarzy7e3o.picard.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/mermaid.js?v=b365d6cf:955:18)↵ at Object.render (https://1e22a85e-c023-4564-93bd-d9c3c5c968bb-00-3uunlarzy7e3o.picard.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/mermaid.js?v=b365d6cf:1255:26)↵ at https://1e22a85e-c023-4564-93bd-d9c3c5c968bb-00-3uunlarzy7e3o.picard.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/mermaid.js?v=b365d6cf:1538:18↵ at new Promise (<anonymous>)↵ at performCall (https://1e22a85e-c023-4564-93bd-d9c3c5c968bb-00-3uunlarzy7e3o.picard.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/mermaid.js?v=b365d6cf:1537:38)↵ at executeQueue (https://1e22a85e-c023-4564-93bd-d9c3c5c968bb-00-3uunlarzy7e3o.picard.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/mermaid.js?v=b365d6cf:1506:15)↵ at https://1e22a85e-c023-4564-93bd-d9c3c5c968bb-00-3uunlarzy7e3o.picard.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/mermaid.js?v=b365d6cf:1553:5↵ at new Promise (<anonymous>)↵ at Object.render (https://1e22a85e-c023-4564-93bd-d9c3c5c968bb-00-3uunlarzy7e3o.picard.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/mermaid.js?v=b365d6cf:1536:10)"
+get stack: ƒ ()
+set stack: ƒ ()
+[[Prototype]]: Object
+
+DOMException {}
+stack: "NotFoundError: Failed to execute 'removeChild' on 'Node': The node to be removed is not a child of this node.↵ at removeChild (https://1e22a85e-c023-4564-93bd-d9c3c5c968bb-00-3uunlarzy7e3o.picard.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/chunk-HG3WNXB2.js?v=b365d6cf:8456:26)↵ at commitDeletionEffectsOnFiber (https://1e22a85e-c023-4564-93bd-d9c3c5c968bb-00-3uunlarzy7e3o.picard.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/chunk-HG3WNXB2.js?v=b365d6cf:17510:21)↵ at commitDeletionEffects (https://1e22a85e-c023-4564-93bd-d9c3c5c968bb-00-3uunlarzy7e3o.picard.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/chunk-HG3WNXB2.js?v=b365d6cf:17477:13)↵ at recursivelyTraverseMutationEffects (https://1e22a85e-c023-4564-93bd-d9c3c5c968bb-00-3uunlarzy7e3o.picard.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/chunk-HG3WNXB2.js?v=b365d6cf:17674:17)↵ at commitMutationEffectsOnFiber (https://1e22a85e-c023-4564-93bd-d9c3c5c968bb-00-3uunlarzy7e3o.picard.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/chunk-HG3WNXB2.js?v=b365d6cf:17699:15)↵ at recursivelyTraverseMutationEffects (https://1e22a85e-c023-4564-93bd-d9c3c5c968bb-00-3uunlarzy7e3o.picard.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/chunk-HG3WNXB2.js?v=b365d6cf:17685:15)↵ at commitMutationEffectsOnFiber (https://1e22a85e-c023-4564-93bd-d9c3c5c968bb-00-3uunlarzy7e3o.picard.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/chunk-HG3WNXB2.js?v=b365d6cf:17737:15)↵ at recursivelyTraverseMutationEffects (https://1e22a85e-c023-4564-93bd-d9c3c5c968bb-00-3uunlarzy7e3o.picard.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/chunk-HG3WNXB2.js?v=b365d6cf:17685:15)↵ at commitMutationEffectsOnFiber (https://1e22a85e-c023-4564-93bd-d9c3c5c968bb-00-3uunlarzy7e3o.picard.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/chunk-HG3WNXB2.js?v=b365d6cf:17699:15)↵ at recursivelyTraverseMutationEffects (https://1e22a85e-c023-4564-93bd-d9c3c5c968bb-00-3uunlarzy7e3o.picard.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/chunk-HG3WNXB2.js?v=b365d6cf:17685:15)"
+get stack: ƒ ()
+set stack: ƒ ()
+[[Prototype]]: DOMException
+
+The above error occurred in the <div> component:
+
+    at div
+    at Preview (https://1e22a85e-c023-4564-93bd-d9c3c5c968bb-00-3uunlarzy7e3o.picard.replit.dev/src/components/editor/preview.tsx:24:27)
+    at div
+    at PanelWithForwardedRef (https://1e22a85e-c023-4564-93bd-d9c3c5c968bb-00-3uunlarzy7e3o.picard.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/react-resizable-panels.js?v=b365d6cf:40:3)
+    at forwardRef(Panel)
+    at div
+    at PanelGroupWithForwardedRef (https://1e22a85e-c023-4564-93bd-d9c3c5c968bb-00-3uunlarzy7e3o.picard.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/react-resizable-panels.js?v=b365d6cf:1423:3)
+    at forwardRef(PanelGroup)
+    at ResizablePanelGroup (https://1e22a85e-c023-4564-93bd-d9c3c5c968bb-00-3uunlarzy7e3o.picard.replit.dev/src/components/ui/resizable.tsx:21:3)
+    at div
+    at Home (https://1e22a85e-c023-4564-93bd-d9c3c5c968bb-00-3uunlarzy7e3o.picard.replit.dev/src/pages/home.tsx:26:33)
+    at Route (https://1e22a85e-c023-4564-93bd-d9c3c5c968bb-00-3uunlarzy7e3o.picard.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/wouter.js?v=b365d6cf:323:16)
+    at Switch (https://1e22a85e-c023-4564-93bd-d9c3c5c968bb-00-3uunlarzy7e3o.picard.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/wouter.js?v=b365d6cf:379:17)
+    at Router
+    at QueryClientProvider (https://1e22a85e-c023-4564-93bd-d9c3c5c968bb-00-3uunlarzy7e3o.picard.replit.dev/@fs/home/runner/workspace/node_modules/.vite/deps/@tanstack_react-query.js?v=b365d6cf:2805:3)
+    at App (https://1e22a85e-c023-4564-93bd-d9c3c5c968bb-00-3uunlarzy7e3o.picard.replit.dev/src/App.tsx?v=bLTflJW8xTYEmcGu3gczh:47:21)
+
+Consider adding an error boundary to your tree to customize error handling behavior.
+Visit https://reactjs.org/link/error-boundaries to learn more about error boundaries.

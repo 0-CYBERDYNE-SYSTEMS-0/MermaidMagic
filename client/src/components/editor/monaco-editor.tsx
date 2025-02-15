@@ -27,12 +27,14 @@ export function MonacoEditor({ value, onChange }: MonacoEditorProps) {
             [/\{[^}]*\}/, "node"],
             [/\([^)]*\)/, "node"],
             [/#[0-9a-fA-F]{6}/, "color"],
+            [/\|[^|]*\|/, "label"],
+            [/[A-Za-z][A-Za-z0-9_]*/, "identifier"],
           ],
         },
       });
 
       editor.current = monaco.editor.create(editorRef.current, {
-        value,
+        value: value,
         language: 'mermaid',
         theme: "vs-dark",
         fontSize: 14,
@@ -44,12 +46,39 @@ export function MonacoEditor({ value, onChange }: MonacoEditorProps) {
         renderWhitespace: "all",
         tabSize: 2,
         glyphMargin: true,
+        wordWrap: "on",
+        wrappingStrategy: "advanced",
+        snippetSuggestions: "top",
+        suggest: {
+          showKeywords: true,
+        },
       });
 
       editor.current.onDidChangeModelContent(() => {
         const newValue = editor.current?.getValue() ?? "";
         onChange(newValue);
-        validateSyntax(newValue);
+      });
+
+      // Add some basic snippets
+      monaco.languages.registerCompletionItemProvider('mermaid', {
+        provideCompletionItems: () => {
+          return {
+            suggestions: [
+              {
+                label: 'graph TD',
+                kind: monaco.languages.CompletionItemKind.Snippet,
+                insertText: 'graph TD\n  A[Start] --> B[End]',
+                documentation: 'Create a top-down graph',
+              },
+              {
+                label: 'graph LR',
+                kind: monaco.languages.CompletionItemKind.Snippet,
+                insertText: 'graph LR\n  A[Start] --> B[End]',
+                documentation: 'Create a left-right graph',
+              },
+            ],
+          };
+        },
       });
     }
 
@@ -61,50 +90,11 @@ export function MonacoEditor({ value, onChange }: MonacoEditorProps) {
   useEffect(() => {
     if (editor.current && value !== editor.current.getValue()) {
       editor.current.setValue(value);
-      validateSyntax(value);
     }
   }, [value]);
 
-  const validateSyntax = async (content: string) => {
-    if (!editor.current) return;
-
-    try {
-      // Clear previous decorations
-      decorations.current = editor.current.deltaDecorations(decorations.current, []);
-      await mermaid.parse(content);
-    } catch (error) {
-      if (error instanceof Error) {
-        // Extract line number from error message if available
-        const lineMatch = error.message.match(/line (\d+)/i);
-        const lineNumber = lineMatch ? parseInt(lineMatch[1], 10) : 1;
-
-        // Add error decoration
-        decorations.current = editor.current.deltaDecorations(decorations.current, [{
-          range: new monaco.Range(lineNumber, 1, lineNumber, 1),
-          options: {
-            isWholeLine: true,
-            className: 'errorLine',
-            glyphMarginClassName: 'errorGlyph',
-            glyphMarginHoverMessage: { value: error.message }
-          }
-        }]);
-      }
-    }
-  };
-
   return (
     <div className="relative h-full">
-      <style>{`
-        .errorLine {
-          background-color: rgba(255, 0, 0, 0.1);
-          border-left: 3px solid red;
-        }
-        .errorGlyph {
-          background-color: red;
-          border-radius: 50%;
-          margin-left: 5px;
-        }
-      `}</style>
       <div ref={editorRef} className="h-full w-full" />
     </div>
   );
