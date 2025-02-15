@@ -92,11 +92,11 @@ export async function registerRoutes(app: Express) {
 
     try {
       const response = await openai.chat.completions.create({
-        model: "gpt-4",
+        model: "o3-mini",
         messages: [
           {
             role: "system",
-            content: "You are an expert at creating Mermaid diagrams. Generate or modify Mermaid syntax based on the user's request. Return only valid Mermaid syntax without any additional text or explanation.",
+            content: "You are an expert at creating optimized & robust Mermaid diagrams. Generate or modify Mermaid syntax based on the user's request. Return only valid Mermaid syntax without any additional text or explanation.",
           },
           { role: "user", content: prompt },
         ],
