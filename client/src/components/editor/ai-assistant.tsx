@@ -3,7 +3,7 @@ import { Card } from "@/components/ui/card";
 import { Input } from "@/components/ui/input";
 import { useToast } from "@/hooks/use-toast";
 import { useState } from "react";
-import { apiRequest } from "@/lib/queryClient";
+import { generateDiagram } from "@/lib/ai";
 import { Wand2 } from "lucide-react";
 
 interface AIAssistantProps {
@@ -27,9 +27,8 @@ export function AIAssistant({ onApplySuggestion }: AIAssistantProps) {
 
     try {
       setLoading(true);
-      const res = await apiRequest("POST", "/api/ai/assist", { prompt });
-      const data = await res.json();
-      onApplySuggestion(data.content);
+      const content = await generateDiagram(prompt);
+      onApplySuggestion(content);
       setPrompt("");
     } catch (err) {
       toast({
