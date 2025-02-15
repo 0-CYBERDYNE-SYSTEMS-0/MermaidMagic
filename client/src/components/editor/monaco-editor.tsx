@@ -8,29 +8,16 @@ interface MonacoEditorProps {
   onChange: (value: string) => void;
 }
 
-// Configure Monaco Editor loader
+// Configure Monaco Editor to use local workers
 loader.config({
   paths: {
-    vs: 'https://cdn.jsdelivr.net/npm/monaco-editor@0.45.0/min/vs'
-  },
-  'vs/nls': {
-    availableLanguages: {}
+    vs: '/node_modules/monaco-editor/min/vs'
   }
 });
 
-// Configure workers
 self.MonacoEnvironment = {
   getWorkerUrl: function (_moduleId: string, label: string) {
-    const workerPath = 'https://cdn.jsdelivr.net/npm/monaco-editor@0.45.0/min/vs/base/worker/workerMain.js';
-    if (label === 'typescript' || label === 'javascript') {
-      return `data:text/javascript;charset=utf-8,${encodeURIComponent(`
-        self.MonacoEnvironment = {
-          baseUrl: 'https://cdn.jsdelivr.net/npm/monaco-editor@0.45.0/min/'
-        };
-        importScripts('${workerPath}');`
-      )}`;
-    }
-    return workerPath;
+    return `/node_modules/monaco-editor/min/vs/base/worker/workerMain.js`;
   }
 };
 
