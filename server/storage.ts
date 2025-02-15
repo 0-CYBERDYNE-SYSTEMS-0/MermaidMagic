@@ -1,4 +1,6 @@
 import { diagrams, type Diagram, type InsertDiagram } from "@shared/schema";
+import { db } from "./db";
+import { eq } from "drizzle-orm";
 
 export interface IStorage {
   getDiagrams(): Promise<Diagram[]>;
@@ -8,50 +10,40 @@ export interface IStorage {
   deleteDiagram(id: number): Promise<boolean>;
 }
 
-export class MemStorage implements IStorage {
-  private diagrams: Map<number, Diagram>;
-  private currentId: number;
-
-  constructor() {
-    this.diagrams = new Map();
-    this.currentId = 1;
-  }
-
+export class DatabaseStorage implements IStorage {
   async getDiagrams(): Promise<Diagram[]> {
-    return Array.from(this.diagrams.values());
+    return await db.select().from(diagrams);
   }
 
   async getDiagram(id: number): Promise<Diagram | undefined> {
-    return this.diagrams.get(id);
+    const [diagram] = await db.select().from(diagrams).where(eq(diagrams.id, id));
+    return diagram;
   }
 
   async createDiagram(insertDiagram: InsertDiagram): Promise<Diagram> {
-    const id = this.currentId++;
-    const diagram: Diagram = {
-      ...insertDiagram,
-      id,
-      lastModified: new Date(),
-    };
-    this.diagrams.set(id, diagram);
+    const [diagram] = await db
+      .insert(diagrams)
+      .values(insertDiagram)
+      .returning();
     return diagram;
   }
 
   async updateDiagram(id: number, diagram: InsertDiagram): Promise<Diagram | undefined> {
-    const existing = this.diagrams.get(id);
-    if (!existing) return undefined;
-
-    const updated: Diagram = {
-      ...diagram,
-      id,
-      lastModified: new Date(),
-    };
-    this.diagrams.set(id, updated);
+    const [updated] = await db
+      .update(diagrams)
+      .set({ ...diagram, lastModified: new Date() })
+      .where(eq(diagrams.id, id))
+      .returning();
     return updated;
   }
 
   async deleteDiagram(id: number): Promise<boolean> {
-    return this.diagrams.delete(id);
+    const [deleted] = await db
+      .delete(diagrams)
+      .where(eq(diagrams.id, id))
+      .returning();
+    return !!deleted;
   }
 }
 
-export const storage = new MemStorage();
+export const storage = new DatabaseStorage();
