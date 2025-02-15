@@ -1,10 +1,8 @@
-(?:mermaid)?\s*/m, '')  // Remove opening ```mermaid or just ```
-    .replace(/```\s*$/m, '')              // Remove closing ```
-    .replace(/^```\s*$/gm, '')            // Remove any stray ``` markers
-    .trim();
 
-  return cleaned;
-}
+import { type Express } from "express";
+import { storage } from "./storage";
+import { insertDiagramSchema } from "../shared/schema";
+import { openai } from "./ai";
 
 export async function registerRoutes(app: Express) {
   app.get("/api/diagrams", async (_req, res) => {
@@ -92,4 +90,20 @@ export async function registerRoutes(app: Express) {
         messages: [
           {
             role: "system",
-            content: "You are an expert at creating Mermaid diagrams. Generate or modify Mermaid syntax based on the user's request. Return only valid Mermaid syntax without any additional text or explanation. Always wrap the diagram with ```mermaid and
+            content: "You are an expert at creating Mermaid diagrams. Generate or modify Mermaid syntax based on the user's request. Return only valid Mermaid syntax without any additional text or explanation."
+          },
+          {
+            role: "user",
+            content: prompt
+          }
+        ]
+      });
+
+      const mermaidCode = response.choices[0].message.content;
+      res.json({ mermaidCode });
+    } catch (error) {
+      console.error("Error generating diagram:", error);
+      res.status(500).json({ message: "Failed to generate diagram" });
+    }
+  });
+}
