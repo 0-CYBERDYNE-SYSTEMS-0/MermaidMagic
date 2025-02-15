@@ -1,8 +1,14 @@
-
-import { type Express } from "express";
+import type { Express } from "express";
+import { createServer } from "http";
 import { storage } from "./storage";
-import { insertDiagramSchema } from "../shared/schema";
-import { openai } from "./ai";
+import { insertDiagramSchema } from "@shared/schema";
+import OpenAI from "openai";
+
+if (!process.env.OPENAI_API_KEY) {
+  throw new Error("OPENAI_API_KEY is required");
+}
+
+const openai = new OpenAI({ apiKey: process.env.OPENAI_API_KEY });
 
 export async function registerRoutes(app: Express) {
   app.get("/api/diagrams", async (_req, res) => {
@@ -90,20 +96,19 @@ export async function registerRoutes(app: Express) {
         messages: [
           {
             role: "system",
-            content: "You are an expert at creating Mermaid diagrams. Generate or modify Mermaid syntax based on the user's request. Return only valid Mermaid syntax without any additional text or explanation."
+            content: "You are an expert at creating Mermaid diagrams. Generate or modify Mermaid syntax based on the user's request. Return only valid Mermaid syntax without any additional text or explanation.",
           },
-          {
-            role: "user",
-            content: prompt
-          }
-        ]
+          { role: "user", content: prompt },
+        ],
       });
 
-      const mermaidCode = response.choices[0].message.content;
-      res.json({ mermaidCode });
+      res.json({ content: response.choices[0].message.content });
     } catch (error) {
       console.error("Error generating diagram:", error);
       res.status(500).json({ message: "Failed to generate diagram" });
     }
   });
+
+  const httpServer = createServer(app);
+  return httpServer;
 }
