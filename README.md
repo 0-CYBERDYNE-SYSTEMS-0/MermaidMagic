@@ -1,28 +1,10 @@
 # README.md
-
 <div align="center">
 
-```
 
-                                                                       
-                        
-                
-                  
-                  
-                      
-                             
-                                                                       
-                                        
-                                  
-                                       
-                                        
-                                    
-                                          
-                                                                       
             Interactive AI-Powered Diagram Editor                  
                                                                        
 
-```
 
 <h1 align="center"> MermaidMagic</h1>
 <h3 align="center">
@@ -46,16 +28,15 @@
 </div>
 
 ##  What Makes MermaidMagic Amazing
-
 <table>
 <tr>
 <td width="33%" align="center">
 
 ###  AI-Powered Generation
-```
+
  100%
 AI Accuracy: 95%+
-```
+
 **OpenAI Integration**
 - Natural language to diagrams
 - o3-mini model powered
@@ -66,10 +47,10 @@ AI Accuracy: 95%+
 <td width="33%" align="center">
 
 ###  Professional Editor
-```
+
  100%
 Editor Score: A+
-```
+
 **Monaco Editor Features**
 - Syntax highlighting
 - Auto-completion
@@ -80,10 +61,10 @@ Editor Score: A+
 <td width="33%" align="center">
 
 ###  Lightning Performance
-```
+
  100%
 Load Time: < 1s
-```
+
 **Optimized Architecture**
 - Vite + React 18
 - PostgreSQL backend
@@ -95,17 +76,14 @@ Load Time: < 1s
 </table>
 
 ##  See It In Action
-
 <div align="center">
 
 ###  Live Demo
-
 <a href="https://mermaidmagic-demo.vercel.app">
 <img src="https://img.shields.io/badge/%20LIVE%20DEMO-Click%20Here-brightgreen?style=for-the-badge&logo=vercel&logoColor=white">
 </a>
 
 ###  Screenshots
-
 <table>
 <tr>
 <td align="center">
@@ -124,11 +102,9 @@ Load Time: < 1s
 </div>
 
 ##  Quick Start (Ready in 30 seconds!)
-
 <div align="center">
 
 ###  One-Command Installation
-
 ```bash
 # Clone the repository
 git clone https://github.com/username/mermaidmagic.git
@@ -136,10 +112,8 @@ cd mermaidmagic
 
 # Install dependencies
 npm install
-```
 
 ###  Environment Setup
-
 ```bash
 # Copy environment template
 cp .env.example .env
@@ -147,20 +121,14 @@ cp .env.example .env
 # Add your API keys
 DATABASE_URL=your_postgresql_connection_string
 OPENAI_API_KEY=your_openai_api_key
-```
 
 ###  Fire It Up
-
 ```bash
 # Start the development server
 npm run dev
-```
 
 ###  Instant Results
 
-```
-
-                                                                 
    SUCCESS! MermaidMagic is running at:                       
                                                                  
    Frontend:  http://localhost:5173                           
@@ -170,12 +138,10 @@ npm run dev
    AI Ready:  OpenAI integration active                       
                                                                  
 
-```
 
 </div>
 
 ##  Built With Excellence
-
 <div align="center">
 
 ###  Frontend Powerhouse
@@ -202,7 +168,6 @@ npm run dev
 </div>
 
 ###  Technology Breakdown
-
 | Layer | Technology | Purpose | Status |
 |-------|------------|---------|--------|
 | **Frontend** | React 18 + TypeScript | Interactive UI |  Production |
@@ -215,9 +180,7 @@ npm run dev
 | **Build** | Vite + esbuild | Development & Build |  Production |
 
 ##  Usage Examples (Copy & Paste Ready!)
-
 ###  Basic Usage
-
 <details>
 <summary><b> Click to expand - Create Your First Diagram</b></summary>
 
@@ -234,7 +197,6 @@ graph TD
     B -->|No| D[Show Error Message]
     C --> E[Redirect to Dashboard]
     D --> A
-```
 
 **Result:**
 - Instant diagram generation
@@ -257,7 +219,6 @@ graph TD
 
 // AI understands context and generates appropriate diagrams
 // with proper Mermaid syntax and best practices
-```
 
 </details>
 
@@ -277,17 +238,13 @@ const response = await fetch('/api/diagrams', {
 
 // Load saved diagrams
 const diagrams = await fetch('/api/diagrams').then(res => res.json());
-```
 
 </details>
 
 ##  Performance Metrics (Real Data!)
-
 <div align="center">
 
 ###  Lightning Fast Performance
-
-```
 
                     PERFORMANCE DASHBOARD                        
 
@@ -300,10 +257,8 @@ const diagrams = await fetch('/api/diagrams').then(res => res.json());
                                                                  
    Overall Score: 95/100                                       
 
-```
 
 ###  Feature Comparison
-
 | Feature | MermaidMagic | Draw.io | Lucidchart | Miro |
 |---------|--------------|---------|------------|------|
 | **AI Generation** |  **Built-in** |  No |  No |  No |
@@ -315,7 +270,6 @@ const diagrams = await fetch('/api/diagrams').then(res => res.json());
 </div>
 
 ##  Key Features
-
 ###  AI-Powered Diagram Generation
 - **Natural Language Processing**: Describe your diagram in plain English
 - **Smart Context Understanding**: AI recognizes diagram types and generates appropriate syntax
@@ -341,56 +295,48 @@ const diagrams = await fetch('/api/diagrams').then(res => res.json());
 - **Security**: Input sanitization and secure data handling
 
 ##  Roadmap
-
 ###  Current Sprint
 - [x] Core editor functionality
 - [x] AI integration with OpenAI
 - [x] Database persistence
 - [x] Export functionality
-- [ ] User authentication system
-- [ ] Collaborative editing
+-  User authentication system
+-  Collaborative editing
 
 ###  Next Quarter
-- [ ] Real-time collaboration
-- [ ] Advanced AI features (diagram optimization)
-- [ ] Template library
-- [ ] Plugin system
-- [ ] Mobile app
-- [ ] Enterprise SSO
+-  Real-time collaboration
+-  Advanced AI features (diagram optimization)
+-  Template library
+-  Plugin system
+-  Mobile app
+-  Enterprise SSO
 
 ###  Future Vision
-- [ ] Multi-language AI support
-- [ ] Advanced diagram analytics
-- [ ] Team workspaces
-- [ ] Custom AI model training
-- [ ] API marketplace
-- [ ] White-label solutions
+-  Multi-language AI support
+-  Advanced diagram analytics
+-  Team workspaces
+-  Custom AI model training
+-  API marketplace
+-  White-label solutions
 
 ##  Join Our Epic Community!
-
 <div align="center">
 
 ###  Contributors Hall of Fame
-
 <a href="https://github.com/username/mermaidmagic/graphs/contributors">
 <img src="https://contrib.rocks/image?repo=username/mermaidmagic" />
 </a>
 
 ###  Contribution Workflow
 
-```
-
-                                                                
    Fork    Branch    Code    Test       
                                                                 
                                                                 
    Merge   Review   PR     Document     
                                                                 
 
-```
 
 ###  Ways to Contribute
-
 <table>
 <tr>
 <td align="center" width="25%">
@@ -431,11 +377,9 @@ Creative mind? Make it beautiful!
 </div>
 
 ##  Documentation
-
 <div align="center">
 
 ###  Comprehensive Guides
-
 <table>
 <tr>
 <td align="center">
@@ -464,7 +408,6 @@ Creative mind? Make it beautiful!
 </div>
 
 ##  License
-
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
 
 ---
@@ -472,7 +415,6 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 <div align="center">
 
 ##  Project Stats & Analytics
-
 <table>
 <tr>
 <td align="center">
@@ -485,7 +427,6 @@ This project is licensed under the MIT License - see the [LICENSE](LICENSE) file
 </table>
 
 ###  Project Milestones
-
 <table>
 <tr>
 <td align="center">
@@ -515,9 +456,6 @@ Downloads
 
 ###  Special Thanks
 
-```
-
-                                                               
     Built with passion by developers, for developers        
                                                                
     Star us on GitHub — it means the world to us!           
@@ -525,7 +463,6 @@ Downloads
     Made with  and lots of                              
                                                                
 
-```
 
 <p align="center">
 <a href="https://github.com/username/mermaidmagic">
